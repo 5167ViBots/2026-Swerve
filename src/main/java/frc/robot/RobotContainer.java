@@ -94,5 +94,6 @@ public class RobotContainer {
             // Finally idle for the rest of auton
             drivetrain.applyRequest(() -> idle)
         );
+        //I'm the bad guy!
     }
 }
