@@ -6,30 +6,46 @@ package frc.robot.subsystems;
 
 import com.ctre.phoenix6.configs.CANdleConfiguration;
 import com.ctre.phoenix6.controls.SolidColor;
+import com.ctre.phoenix6.controls.StrobeAnimation;
 import com.ctre.phoenix6.hardware.CANdle;
 import com.ctre.phoenix6.signals.RGBWColor;
 import com.ctre.phoenix6.signals.StripTypeValue;
-
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.util.Color;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class LightSubsystem extends SubsystemBase {
   CANdle candle;
+  Timer lightTimer;
   /** Creates a new ExampleSubsystem. */
   public LightSubsystem() {
     candle = new CANdle(0);
-
+    
     CANdleConfiguration config = new CANdleConfiguration();
     config.LED.StripType = StripTypeValue.RGB;
     var chud = candle.getConfigurator();
     chud.apply(config);
+    lightTimer = new Timer();
+  }
+
+  public void startTimer(){
+    // lightTimer.reset();
+    lightTimer.start();
   }
 
   public void setColor(Color InColor) {
-    SolidColor Config = new SolidColor(0,100);
+    SolidColor Config = new SolidColor(0,7);
+
     Config.Color = RGBWColor.fromHex(InColor.toHexString()).get();
     candle.setControl(Config);
+  }
+
+  public void strobeColor() {
+        StrobeAnimation Config2 = new StrobeAnimation(0, 7);
+        Config2.Color = RGBWColor.fromHex(Color.kBlue.toHexString()).get();
+        Config2.FrameRate = 2;
+        candle.setControl(Config2);
   }
 
 
@@ -60,6 +76,28 @@ public class LightSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
+    double timerSeconds = lightTimer.get();
+
+    // if (timerSeconds == 0){
+    //   setColor(Color.kWhite);
+    // }
+    if ((timerSeconds > 1) && (timerSeconds < 5)) {
+      setColor(Color.kGreen);
+      System.out.println(timerSeconds);
+    }
+    else if ((timerSeconds > 5) && (timerSeconds < 10)) {
+      setColor(Color.kYellow);
+      System.out.println(timerSeconds);
+    }
+    else if ((timerSeconds > 10) && (timerSeconds < 20)) {
+      setColor(Color.kRed);
+      System.out.println(timerSeconds);
+    } 
+    else if (timerSeconds > 20) {
+      strobeColor();
+      System.out.println(timerSeconds);
+    }
+    
   }
 
   @Override

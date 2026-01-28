@@ -10,6 +10,7 @@ import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import edu.wpi.first.math.geometry.Rotation2d;
+
 import edu.wpi.first.wpilibj.util.Color;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -22,6 +23,8 @@ import frc.robot.generated.TunerConstants;
 
 public class RobotContainer {
     
+
+
   private final LightSubsystem lightSubsystem = new LightSubsystem();
   private final MotorSubsystem motorSubsystem = new MotorSubsystem();
 
@@ -44,6 +47,8 @@ public class RobotContainer {
 
     public RobotContainer() {
         configureBindings();
+
+
     }
 
     private void configureBindings() {
@@ -57,6 +62,7 @@ public class RobotContainer {
                     .withRotationalRate(-joystick.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left)
             )
         );
+
 
         // Idle while the robot is disabled. This ensures the configured
         // neutral mode is applied to the drive motors while disabled.
